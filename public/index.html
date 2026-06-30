@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دردشة</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- شاشة إدخال الاسم -->
+  <div id="login-screen" class="screen">
+    <div class="login-box">
+      <h1>💬 دردشة</h1>
+      <p>اكتب اسمك عشان تدخل</p>
+      <input type="text" id="username-input" placeholder="اسمك هنا..." maxlength="20">
+      <p id="login-error" class="error-msg hidden"></p>
+      <button id="join-btn">دخول</button>
+    </div>
+  </div>
+
+  <!-- شاشة التطبيق الرئيسية -->
+  <div id="app-screen" class="screen hidden app-layout">
+
+    <!-- الشريط الجانبي بالمستخدمين -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="my-name" id="my-name"></span>
+      </div>
+      <div class="sidebar-title">المحادثات</div>
+      <ul id="user-list" class="user-list"></ul>
+    </aside>
+
+    <!-- منطقة المحادثة -->
+    <main class="chat-area">
+      <div id="no-chat" class="no-chat-selected">
+        اختار شخص من القائمة عشان تبدأ تتكلم معاه
+      </div>
+
+      <div id="active-chat" class="active-chat hidden">
+        <header class="chat-header">
+          <span id="chat-with-name"></span>
+        </header>
+
+        <div id="messages" class="messages"></div>
+
+        <div id="typing-indicator" class="typing-indicator hidden"></div>
+
+        <form id="message-form" class="message-form">
+          <input type="text" id="message-input" placeholder="اكتب رسالتك..." autocomplete="off">
+          <button type="submit">إرسال</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
